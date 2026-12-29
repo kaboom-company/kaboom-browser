@@ -1,0 +1,30 @@
+{
+  "name": "kaboom-browser",
+  "version": "1.0.0",
+  "description": "Kaboom Browser",
+  "homepage": "https://github.com/kaboom-company",
+  "author": {
+    "name": "Kaboom Company",
+    "email": "hashiradnan78910@gmail.com"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kaboom.browser",
+    "productName": "Kaboom Browser",
+    "linux": {
+      "target": ["deb"],
+      "category": "Network",
+      "maintainer": "hashiradnan78910@gmail.com"
+    }
+  }
+}

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaboom Browser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TAB BAR -->
+    <header class="tab-bar">
+        <div class="tabs">
+            <div class="tab active">
+                <span>🌐</span>
+                <span>Kaboom Search</span>
+                <button class="close-tab" title="Close tab">×</button>
+            </div>
+
+            <button class="new-tab" id="new-tab" title="New tab">+</button>
+        </div>
+    </header>
+
+    <!-- TOOLBAR -->
+    <nav class="toolbar">
+
+        <div class="nav-buttons">
+
+            <button id="back" title="Back">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+
+            <button id="forward" title="Forward">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+
+            <button id="refresh" title="Refresh">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11a8 8 0 0 0-14-5L4 8"/>
+                    <path d="M4 4v4h4"/>
+                </svg>
+            </button>
+
+            <button id="browser-home" title="Home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3l9 7.5"/>
+                    <path d="M5.5 9.5V21h13V9.5"/>
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="address-container">
+            <span>⌕</span>
+
+            <input
+                id="address"
+                type="text"
+                placeholder="Search or enter address"
+            >
+
+            <button id="addressGo" title="Go">→</button>
+        </div>
+
+        <div class="toolbar-actions">
+
+            <button id="bookmark" title="Bookmarks">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4z"/>
+                </svg>
+            </button>
+
+            <button id="settings" title="Settings">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                    <path d="m19.4 15 .1.1-1.7 2.9-.2-.1a2 2 0 0 0-2 .1 2 2 0 0 0-1 1.7v.2h-3.4v-.2a2 2 0 0 0-1-1.7 2 2 0 0 0-2-.1l-.2.1-1.7-2.9.1-.1a2 2 0 0 0 0-2l-.1-.1 1.7-2.9.2.1a2 2 0 0 0 2-.1 2 2 0 0 0 1-1.7V8h3.4v.2a2 2 0 0 0 1 1.7 2 2 0 0 0 2 .1l.2-.1 1.7 2.9-.1.1a2 2 0 0 0 0 2Z"/>
+                </svg>
+            </button>
+
+        </div>
+
+    </nav>
+
+<div id="browser-viewport"></div>
+<!-- HOMEPAGE -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaboom Search</title>
+    <link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#DB571F">
+</head>
+
+<body>
+
+
+<!-- HOME PAGE -->
+<div id="home_page" class="screen active">
+
+    <div class="home-layout">
+
+        <aside class="search-sidebar">
+            <h3>Search History</h3>
+
+            <div id="searchHistory">
+                <p class="empty-history">Your recent searches will appear here.</p>
+            </div>
+
+            <button id="clearSearchHistory" class="clear-history">
+                Clear history
+            </button>
+        </aside>
+
+        <main class="home-main">
+
+            <h1>Kaboom Search</h1>
+            <p>Search the web your way.</p>
+
+            <img src="Light Mode icon.png"
+                 id="Themeswitch"
+                 width="100"
+                 onclick="changeBackground(); changeImage()"
+                 style="cursor: pointer;">
+
+            <div class="search-container">
+                <input id="searchBar" placeholder="Search or enter a URL">
+                <button id="go">Search</button>
+            </div>
+            <!-- SEARCH MODE TOGGLE -->
+<div class="mode-toggle">
+    <button id="homeAllTab" class="mode-button active" type="button">
+        All
+    </button>
+
+    <button id="homeDirectTab" class="mode-button" type="button">
+        Direct Links
+    </button>
+        </div>
+
+    <!-- TOGGLE DESCRIPTION -->
+<p style="font-family: Montserrat;"> Direct links will send you to the website itself, rather than searching the web. (This feature works for some search results) </p>
+            
+    <!-- HOME NAVIGATION -->
+     <div class="navigation">
+
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
+            Use Tools
+        </button>
+    </div>
+
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
+            Play Games
+        </button>
+    </div>
+
+    <div class="nav-item">
+        <button data-page="KaboomAI">Kaboom A.I.</button>
+    </div>
+
+</div> <!-- closes navigation -->
+
+        </main> <!-- closes home-main -->
+
+    </div> <!-- closes home-layout -->
+
+</div> <!-- closes home_page -->
+    
+<!-- SEARCH RESULTS PAGE -->
+<div id="SearchResults" class="screen">
+
+    <div class="results-top">
+
+        <h1>Kaboom Search</h1>
+
+        <div class="results-search-container">
+            <input id="resultsSearchBar" placeholder="Search the web...">
+            <button id="resultsSearchButton">Search</button>
+        </div>
+<div class="search-tabs">
+    <button id="allTab" class="search-tab active">All</button>
+    <button id="imagesTab" class="search-tab">Images</button>
+    <button id="clipsTab" class="search-tab">Clips</button>
+    <button id="soundsTab" class="search-tab">Sounds</button>
+    <button id="shoppingTab" class="search-tab">Shopping</button>
+    <button id="newsTab" class="search-tab">News</button>
+</div>
+
+    </div>
+
+    <div id="resultsCount"></div>
+
+    <div id="resultsList"></div>
+
+    <div class="bottom-nav">
+        <button class="home-button">Return to Homepage</button>
+    </div>
+
+</div>
+    
+<!-- PLAY GAMES -->
+
+    <div id="PlayGames" class="screen">
+
+        <h1>Play Games</h1>
+
+        <div class="tool-grid">
+
+            <a href="https://scratch.mit.edu/projects/1365277597/"
+               target="_blank">
+                🎮 Scratch PLAY: Gaming Console
+            </a>
+
+            <a href="https://www.purplemash.com/?~c3c9NjcxOTEwMyZzZz1hNzk3MzQyZjRiNTZlY2IyM2Q5OGViMmYxOWQ2Zjc1MiZjdXJyZW50U3RhZ2VJbmRleD0="
+               target="_blank">
+                2D Minecraft
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1331910794/"
+               target="_blank">
+                🏎️ Traffic Racer
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1329929593/"
+               target="_blank">
+                ⚽ Head Soccer
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1329211072/"
+               target="_blank">
+                🥅 Penalty Shootout
+
+            <a href="https://scratch.mit.edu/projects/874788911/"
+               target="_blank">
+                ⬛ Geometry Dash 
+                
+            <a href="https://solvecalc.net/"
+               target="_blank">
+               🧮 SolveCalc
+
+           <a href="https://scratch.mit.edu/projects/389464290/"
+               target="_blank">
+               🔨 Getting Over It
+
+           <a href="https://scratch.mit.edu/projects/116421566/"
+               target="_blank">
+                Pokemon Clicker
+
+          <a href="document.html"
+               target="_blank">
+                Minecraft 1.12
+            </a>
+
+        </div>
+
+        <div class="bottom-nav">
+            <button class="home-button">
+     Return to Homepage
+</button>
+                
+              
+            </button>
+        </div>
+
+    </div>
+
+
+
+<!-- KABOOM AI -->
+<div id="KaboomAI" class="screen">
+
+    <div class="ai-layout">
+
+        <aside class="ai-sidebar">
+
+            <h2>Kaboom A.I.</h2>
+
+            <button id="newChat">+ New Chat</button>
+
+            <h3>Recent Chats</h3>
+
+            <div id="chatHistory"></div>
+
+        </aside>
+
+        <main class="ai-main">
+
+            <div class="ai-header">
+                <h1>Kaboom A.I.</h1>
+                <p>Your personal AI assistant</p>
+            </div>
+
+            <div class="ai-box">
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="chat-message ai-message">
+                        <strong>Kaboom A.I.</strong>
+                        <p>Hello! Welcome to Kaboom A.I. What would you like to talk about?</p>
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <input
+                        id="aiInput"
+                        type="text"
+                        placeholder="Ask Kaboom A.I. anything..."
+                    >
+
+                    <button id="aiRun">Send</button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="bottom-nav">
+       <button class="home-button">
+     Return to Homepage
+</button>
+        </button>
+    </div>
+
+</div>
+    <script src="script.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7LF57L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+               
+</body>
+</html>
+
+
